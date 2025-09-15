@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+  <head>
+    <title>AI Briefing Feeds</title>
+  </head>
+  <body>
+    <outline text="🌍 Macro&amp;Economy">
+      <outline text="WSJ World" title="WSJ World" type="rss" xmlUrl="https://feeds.a.dj.com/rss/RSSWorldNews.xml"/>
+    </outline>
+    <outline text="💡 Tech&amp;Frontier">
+      <outline text="MIT Tech Review" title="MIT Tech Review" type="rss" xmlUrl="https://www.technologyreview.com/feed/"/>
+      <outline text="Wired" title="Wired" type="rss" xmlUrl="https://www.wired.com/feed/rss"/>
+      <outline text="TechCrunch" title="TechCrunch" type="rss" xmlUrl="https://techcrunch.com/feed/"/>
+    </outline>
+    <outline text="🚀 Startups&amp;VC">
+      <outline text="Crunchbase News" title="Crunchbase News" type="rss" xmlUrl="https://news.crunchbase.com/feed/"/>
+    </outline>
+    <outline text="🌐 Community&amp;Radar">
+      <outline text="GitHub Trending" title="GitHub Trending" type="rss" xmlUrl="https://github.com/trending.atom"/>
+    </outline>
+  </body>
+</opml>

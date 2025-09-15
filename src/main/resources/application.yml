@@ -1,0 +1,90 @@
+# 应用程序基本配置
+spring:
+  # 邮件配置
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:25}
+    username: ${MAIL_USERNAME:test@example.com}
+    password: ${MAIL_PASSWORD:password}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_AUTH:false}
+          starttls:
+            enable: ${MAIL_STARTTLS:false}
+  # 数据源配置
+  datasource:
+    url: jdbc:h2:mem:briefingdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  # AI配置
+  ai:
+    provider: ${AI_PROVIDER:ollama}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_MODEL:qwen2.5:latest}
+          temperature: 0.2
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-3.5-turbo}
+          temperature: 0.2
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          model: ${DASHSCOPE_MODEL:qwen-plus}
+          temperature: 0.2
+
+# 简报配置
+briefing:
+  # OPML文件路径（添加classpath前缀确保正确加载）
+  opml: classpath:feeds.opml
+  # 语言设置
+  lang: zh
+  # 定时任务表达式（每分钟执行一次，用于测试）
+  cron: "0 * * * * *"
+  # 分类配置
+  section:
+    limit: 5
+  # 去重配置
+  dedupe:
+    similarity-threshold: 0.75
+    recent-days: 7
+  # 抓取配置
+  fetch:
+    max-articles-per-feed: 10
+    connection-timeout: 5000
+    read-timeout: 10000
+  # 邮件配置
+  mail:
+    to: ${MAIL_TO:recipient@example.com}
+  # Obsidian配置（默认禁用）
+  obsidian:
+    enable: ${OBSIDIAN_ENABLE:false}
+    vaultDir: ${OBSIDIAN_VAULT_DIR:/tmp/briefing-test}
+    subDir: ${OBSIDIAN_SUB_DIR:DailyBriefing}
+    image:
+      enable: ${OBSIDIAN_IMAGE_ENABLE:false}
+      width: ${OBSIDIAN_IMAGE_WIDTH:800}
+
+# 服务器配置
+server:
+  port: 8080
+
+# 日志配置
+logging:
+  level:
+    com.futurebang.briefing: INFO
+    org.springframework.ai: INFO
+    root: INFO

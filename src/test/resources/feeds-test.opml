@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+<head>
+    <title>测试RSS源</title>
+    <dateCreated>Mon, 14 Sep 2025 12:00:00 GMT</dateCreated>
+</head>
+<body>
+    <outline title="宏观与经济" text="宏观与经济">
+        <outline type="rss" text="经济日报" title="经济日报" xmlUrl="https://example.com/economy/rss" htmlUrl="https://example.com/economy"/>
+        <outline type="rss" text="金融时报" title="金融时报" xmlUrl="https://example.com/finance/rss" htmlUrl="https://example.com/finance"/>
+    </outline>
+    <outline title="科技前沿" text="科技前沿">
+        <outline type="rss" text="科技日报" title="科技日报" xmlUrl="https://example.com/tech/rss" htmlUrl="https://example.com/tech"/>
+        <outline type="rss" text="科学网" title="科学网" xmlUrl="https://example.com/science/rss" htmlUrl="https://example.com/science"/>
+    </outline>
+    <outline title="创业与投资" text="创业与投资">
+        <outline type="rss" text="创业邦" title="创业邦" xmlUrl="https://example.com/startup/rss" htmlUrl="https://example.com/startup"/>
+    </outline>
+    <outline title="社区雷达" text="社区雷达">
+        <outline type="rss" text="开源中国" title="开源中国" xmlUrl="https://example.com/oschina/rss" htmlUrl="https://example.com/oschina"/>
+    </outline>
+</body>
+</opml>

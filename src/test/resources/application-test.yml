@@ -1,0 +1,60 @@
+# 测试环境配置
+spring:
+  profiles:
+    active: test
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+
+# 测试用的简报配置
+briefing:
+  opml: classpath:feeds-test.opml
+  lang: zh
+  cron: "0 0 0 * * *"   # 测试时不执行定时任务
+  section:
+    limit: 5
+  # 去重配置
+  dedupe:
+    similarity-threshold: 0.75
+    recent-days: 7
+  # 抓取配置
+  fetch:
+    max-articles-per-feed: 10
+    connection-timeout: 5000
+    read-timeout: 10000
+  # 分类映射配置
+  category:
+    folder-mapping:
+      "Macro & Economy": "宏观与经济"
+      "Tech Frontier": "科技前沿"
+      "Startups & VC": "创业与投资"
+      "Community Radar": "社区雷达"
+  # Obsidian配置（测试用）
+  obsidian:
+    enable: true
+    vaultDir: /tmp/briefing-test
+    subDir: DailyBriefing
+    image:
+      enable: false
+      width: 800
+
+# 测试用的AI配置
+spring.ai:
+  provider: ollama
+  ollama:
+    base-url: http://localhost:11434
+    chat:
+      options:
+        model: qwen2.5:latest
+        temperature: 0.2
+
+# 日志配置
+logging:
+  level:
+    com.futurebang.briefing: DEBUG
+    org.springframework.ai: DEBUG
+    root: INFO
